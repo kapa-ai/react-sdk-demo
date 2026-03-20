@@ -8,13 +8,14 @@ import {
   Trash2,
   MessageSquarePlus,
   ExternalLink,
+  X,
 } from "lucide-react";
 import * as marked from "marked";
 import { useChat } from "@kapaai/react-sdk";
 import FeedbackComment from "./FeedbackComment";
 
 // Main App Component
-const ChatbotApp = () => {
+const ChatbotApp = ({ onClose }) => {
   const [inputMessage, setInputMessage] = useState("");
   const [feedbackStates, setFeedbackStates] = useState({});
   const [showCommentId, setShowCommentId] = useState(null);
@@ -99,22 +100,30 @@ const ChatbotApp = () => {
   }, [conversation]);
 
   return (
-    <div className="flex p-12 h-screen bg-gray-100">
-      <div className="flex flex-col w-full max-w-4xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden">
+    <div className="flex flex-col h-full bg-white overflow-hidden">
         {/* Header */}
         <header className="bg-gray-800 text-white p-4 flex justify-between items-center">
           <div className="flex items-center">
             <MessageSquare className="mr-2" size={20} />
             <h1 className="font-bold text-lg">AI Chatbot</h1>
           </div>
-          <button
-            className="flex items-center bg-gray-700 hover:bg-gray-600 rounded px-3 py-1 text-sm"
-            aria-label="New chat"
-            onClick={handleClearThread}
-          >
-            <MessageSquarePlus size={16} className="mr-1" />
-            New Chat
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              className="flex items-center bg-gray-700 hover:bg-gray-600 rounded px-3 py-1 text-sm"
+              aria-label="New chat"
+              onClick={handleClearThread}
+            >
+              <MessageSquarePlus size={16} className="mr-1" />
+              New Chat
+            </button>
+            <button
+              className="bg-gray-700 hover:bg-gray-600 rounded p-1"
+              aria-label="Close"
+              onClick={onClose}
+            >
+              <X size={16} />
+            </button>
+          </div>
         </header>
 
         {/* Chat Container */}
@@ -288,7 +297,6 @@ const ChatbotApp = () => {
             )}
           </form>
         </div>
-      </div>
     </div>
   );
 };
